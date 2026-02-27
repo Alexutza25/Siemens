@@ -1,0 +1,36 @@
+I have solved Problem 2 entirely in Models Folder
+
+2.1 Creating the Entities  
+I designed a robust object-oriented structure that accurately reflects the SieMarket ecosystem.
+
+    Product & Customer: These are the core entities. I included properties like Price for products and Name 
+    for customers to ensure all necessary data is captured.
+
+    OrderItem: I created this as a link between products and orders. I included UnitPrice here to "freeze" 
+    the price at the moment of purchase, ensuring historical data integrity even if product prices change later.
+
+    Order: This is the central class that manages the collection of items and the relationship with the customer.
+
+2.2 Final Price Calculation (Business Logic)
+    I implemented the CalculateTotal() method directly within the Order class to follow the principle of encapsulation.
+
+    The Logic: The method iterates through all items and sums up their subtotals.
+
+    The Business Rule: I integrated the discount condition: if the total exceeds 500€, the system automatically applies a 10% reduction using the 0.9m multiplier. I used the decimal type to ensure the mathematical precision required for financial transactions.
+
+2.3 Identifying the "Top Spender" - AllOrders.cs
+    For this requirement, I utilized LINQ to analyze the entire order history in a single, efficient pass.
+
+    Grouping: I grouped all orders by the customer's name to consolidate their total spending history.
+
+    Aggregation: I calculated the sum of final prices (after discounts) for each specific customer.
+
+    Safety (Error Handling): I added the ?. and ?? safety operators so that the system returns "Unknown" instead of crashing if the list is empty or data is incomplete.
+
+2.4. Popular Products Statistics - BestProduct.cs
+
+    SelectMany: I used this operator to "flatten" the nested item lists from all orders into one single global collection.
+
+    Dictionary Mapping: I transformed the result into a Dictionary, where the Key is the product name and the Value is the total quantity sold. This allows me to see instantly, for example, that 5 mice were sold in total, even if they were part of different orders.
+
+Thank you for checking my appplication! Have a nice day!

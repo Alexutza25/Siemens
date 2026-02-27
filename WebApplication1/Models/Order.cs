@@ -8,7 +8,6 @@ namespace WebApplication1.Models
    public int Id { get; set; }
     public DateTime OrderDate { get; set; }
     
-    // Legătura cu clientul
     public int CustomerId { get; set; }
     public Customer Customer { get; set; }
     
