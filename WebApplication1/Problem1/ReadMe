@@ -1,0 +1,25 @@
+    Menu and Order Relationship: The Beverage, Size, and Beverage_Size tables
+act as a "digital menu". Since OrderItem links directly to Beverage_Size, the 
+database knows the exact price for the specific size (Small, Medium, Large) 
+when someone orders a Beverage.
+
+    Drink Customization: The link between OrderItem and Extra (via the 
+OrderItemExtra table) allows customers to add as many options as they want,
+like syrups or extra shots, to a single coffee. I included the price field 
+here to "freeze" the cost of the extra at the moment the receipt is issued, 
+even if prices change later.
+
+    Membership System: There is a clear hierarchy where MembershipType sets 
+the rules for point rates, Membership stores the customer's login data, and 
+Customer tracks the totalPoints balance. This is very efficient because the admin
+can instantly see who is a "Gold Member" and how many points they have available
+to spend.
+
+    Sales Flexibility: The relationship between Customer and Order is optional.
+This is key for casual customers; if someone doesn't want to be a member, we 
+just leave the customerId as null, allowing us to complete the sale without 
+any issues.
+
+    Operational Control: The Barista and CoffeeShop tables connect directly to
+the Order. This allows the admin to run reports anytime to see which shop has
+the highest sales or which barista prepared the most drinks on a specific day.
